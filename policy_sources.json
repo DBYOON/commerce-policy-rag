@@ -1,0 +1,6 @@
+[
+  {"file":"coupon-policy.pdf","policy":"쿠폰 및 프로모션","version":"1.0","from":"2026-12-01","to":null},
+  {"file":"order-cancellation-policy.pdf","policy":"주문 취소 및 환불","version":"1.0","from":"2026-12-01","to":null},
+  {"file":"shipping-policy-v1.pdf","policy":"배송비","version":"1.0","from":"2026-12-01","to":"2026-12-14"},
+  {"file":"shipping-policy-v2.pdf","policy":"배송비","version":"2.0","from":"2026-12-15","to":null}
+]
