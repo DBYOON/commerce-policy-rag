@@ -3,6 +3,7 @@
 import json
 import os
 import re
+from collections import defaultdict
 from datetime import date
 from time import perf_counter
 from typing import Literal
@@ -15,6 +16,14 @@ EMBEDDING_MODEL = "text-embedding-3-small"
 CHROMA_PATH = ROOT / ".chroma"
 DATE = re.compile(r"(?<!\d)(\d{4})(?:[-./]|년\s*)(\d{1,2})(?:[-./]|월\s*)(\d{1,2})(?!\d)")
 PAYMENT_EVENT = re.compile(r"결제|취소|출고|배송|주문")
+# 조항 번호에 한글 조사가 바로 붙어도 참조를 읽습니다.
+CLAUSE_REFERENCE = re.compile(r"(?<![A-Za-z0-9_])(?:CPN|CAN|SHP)-\d+(?![A-Za-z0-9_])")
+BASE_SHIPPING = re.compile(r"기본\s*(?:배송비|운임|무료배송)|무료\s*배송\s*기준")
+PARTIAL_CANCELLATION = re.compile(r"(?:부분|일부).{0,14}취소|취소.{0,14}(?:일부|부분)")
+SHIPPING_EFFECT = re.compile(r"배송비|배송료|차감|무료\s*배송")
+SELLER_REASON = re.compile(r"판매자|품절")
+EXTRA_SHIPPING = re.compile(r"제주|도서\s*산간|추가\s*운임")
+REFERENCE_ROOTS = 3
 
 
 class PolicyAnswer(BaseModel):
@@ -93,12 +102,99 @@ def retrieve(collection, client, question, effective_date, top_k):
         query_embeddings=embed(client, [question]), n_results=top_k,
         where=where, include=["documents", "metadatas"],
     )
-    return {
-        f"S{index}": {"text": text, "metadata": meta}
-        for index, (text, meta) in enumerate(
-            zip(result["documents"][0], result["metadatas"][0], strict=True), start=1
-        )
-    }
+    return make_evidence(
+        {"text": text, "metadata": meta}
+        for text, meta in zip(result["documents"][0], result["metadatas"][0], strict=True)
+    )
+
+
+def indexed_clause(collection, code):
+    result = collection.get(where={"clause": code}, include=["documents", "metadatas"])
+    return [
+        {"text": text, "metadata": meta}
+        for text, meta in zip(result["documents"], result["metadatas"], strict=True)
+    ]
+
+
+def make_evidence(records):
+    return {f"S{index}": row for index, row in enumerate(records, 1)}
+
+
+def applies(source, approved):
+    meta = source["metadata"]
+    return approved is None or meta["start"] <= approved.toordinal() <= meta["end"]
+
+
+def clause_body(source):
+    return source["text"].split("\n", 2)[-1]
+
+
+def policy_versions(records):
+    versions = defaultdict(set)
+    for row in records:
+        meta = row["metadata"]
+        versions[meta["file"], meta["version"]].add(clause_body(row))
+    return versions
+
+
+def required_shipping_clauses(question):
+    if PARTIAL_CANCELLATION.search(question) and SHIPPING_EFFECT.search(question):
+        if SELLER_REASON.search(question):
+            return ()
+        return ("CAN-02", "CPN-02", "SHP-01", "SHP-04")
+    if BASE_SHIPPING.search(question) and not EXTRA_SHIPPING.search(question):
+        return ("SHP-01",)
+    return ()
+
+
+def prepare_evidence(search, lookup_clause, question, approved):
+    """개정일을 먼저 확인하고, 검색 결과가 참조하는 조항을 같은 적용일에서 조회합니다."""
+    required = required_shipping_clauses(question)
+    if not approved and "SHP-01" in required:
+        versions = policy_versions(lookup_clause("SHP-01"))
+        if len({frozenset(parts) for parts in versions.values()}) > 1:
+            return {}, PolicyAnswer(
+                status="need_date", citation_ids=[],
+                text="결제 승인일에 따라 배송비 기준이 달라져요. 결제 승인일을 알려 주세요.",
+            )
+
+    records = list(search().values())
+    roots = records[:REFERENCE_ROOTS]
+    seen = {(row["metadata"]["file"], row["text"]) for row in records}
+
+    def add_clause(matches):
+        for row in matches:
+            signature = (row["metadata"]["file"], row["text"])
+            if signature not in seen:
+                records.append(row)
+                seen.add(signature)
+
+    if approved:
+        # 필수 조항이 누락되었거나 같은 날 적용되는 버전이 겹치면 금액 안내를 보류합니다.
+        for code in required:
+            matches = [row for row in lookup_clause(code) if applies(row, approved)]
+            if not matches:
+                return {}, PolicyAnswer(
+                    status="insufficient", citation_ids=[],
+                    text="결제 승인일에 적용할 근거 조항을 확인하지 못했어요.",
+                )
+            if len(policy_versions(matches)) > 1:
+                return {}, PolicyAnswer(
+                    status="conflict", citation_ids=[],
+                    text="결제 승인일에 적용되는 정책이 겹쳐 추가 확인이 필요해요.",
+                )
+            add_clause(matches)
+            roots.extend(matches)
+
+    # 한 단계만 따라가 검색의 의미적 범위를 유지하고 순환 참조를 피합니다.
+    references = dict.fromkeys(code for row in roots for code in CLAUSE_REFERENCE.findall(clause_body(row)))
+    for code in references:
+        if approved and code in required:
+            continue
+        matches = [row for row in lookup_clause(code) if applies(row, approved)]
+        if len({frozenset(parts) for parts in policy_versions(matches).values()}) <= 1:
+            add_clause(matches)
+    return make_evidence(records), None
 
 
 INSTRUCTIONS = """당신은 가상 커머스 정책 질의응답 도우미입니다.
@@ -114,11 +210,26 @@ INSTRUCTIONS = """당신은 가상 커머스 정책 질의응답 도우미입니
 
 def answer_question(collection, client, question, effective_date, top_k, model=None):
     started = perf_counter()
-    evidence = retrieve(collection, client, question, effective_date, top_k)
+    evidence, decision = prepare_evidence(
+        lambda: retrieve(collection, client, question, effective_date, top_k),
+        lambda code: indexed_clause(collection, code),
+        question,
+        effective_date,
+    )
     retrieval_seconds = perf_counter() - started
+    if decision is not None:
+        return decision, {}, retrieval_seconds, 0.0
+    started = perf_counter()
+    answer, cited = generate_answer(client, question, effective_date, evidence, model=model)
+    generation_seconds = perf_counter() - started if evidence else 0.0
+    return answer, cited, retrieval_seconds, generation_seconds
+
+
+def generate_answer(client, question, effective_date, evidence, model=None):
+    """같은 모델과 프롬프트로 서로 다른 검색 근거를 평가할 수 있게 합니다."""
     if not evidence:
         return PolicyAnswer(status="insufficient", text="해당 조건에 적용할 정책을 찾지 못했습니다.",
-                            citation_ids=[]), {}, retrieval_seconds, 0.0
+                            citation_ids=[]), {}
 
     # 모델이 적용 기간을 정확히 읽을 수 있도록 인덱스의 정수 날짜를 ISO 날짜로 전달합니다.
     model_evidence = {}
@@ -131,13 +242,11 @@ def answer_question(collection, client, question, effective_date, top_k, model=N
         }
     payload = {"question": question, "payment_date": effective_date.isoformat() if effective_date else None,
                "sources": model_evidence}
-    started = perf_counter()
     response = client.responses.parse(
         model=model or os.getenv("RAG_ANSWER_MODEL", "gpt-6.2-sol"),
         instructions=INSTRUCTIONS, input=json.dumps(payload, ensure_ascii=False),
         text_format=PolicyAnswer, store=False,
     )
-    generation_seconds = perf_counter() - started
     answer = response.output_parsed
     if (answer is None or not answer.text.strip()
             or any(key not in evidence for key in answer.citation_ids)
@@ -145,4 +254,4 @@ def answer_question(collection, client, question, effective_date, top_k, model=N
         answer = PolicyAnswer(status="insufficient",
                               text="답변의 출처를 확인하지 못했습니다.", citation_ids=[])
     cited = {key: evidence[key] for key in answer.citation_ids}
-    return answer, cited, retrieval_seconds, generation_seconds
+    return answer, cited
