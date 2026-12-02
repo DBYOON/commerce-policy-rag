@@ -101,7 +101,7 @@ with page:
             else:
                 try:
                     effective_date = payment_date(question, approved)
-                    with st.spinner("질문에 적용되는 정책 조항을 찾고 있어요."):
+                    with st.spinner("결제 승인일과 적용 정책을 확인하고 있어요."):
                         with OpenAI(timeout=45.0) as client:
                             collection, lock = index_resources()
                             with lock:
@@ -127,6 +127,8 @@ with page:
                 answer_text = readable_answer(answer.text, cited)
                 if answer.status == "answered":
                     st.text(answer_text)
+                elif answer.status == "need_date":
+                    st.info(answer_text)
                 else:
                     st.warning(answer_text)
                 if cited:
