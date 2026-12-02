@@ -1,0 +1,13 @@
+[theme]
+base = "light"
+primaryColor = "#1557E8"
+backgroundColor = "#F3F7FE"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#121D37"
+borderColor = "#D6DFEF"
+blueColor = "#1557E8"
+blueBackgroundColor = "#E1EDFF"
+blueTextColor = "#123BAA"
+baseRadius = "0.875rem"
+buttonRadius = "0.75rem"
+showWidgetBorder = true
