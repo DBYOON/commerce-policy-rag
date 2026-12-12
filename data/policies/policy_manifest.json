@@ -1,0 +1,323 @@
+{
+  "description": "국내 일반 실물 상품을 직접 판매하는 가상 쇼핑몰의 초기 RAG 자료. 문서의 수치와 세부 운영 조건은 이 쇼핑몰의 가상 설정이다.",
+  "research_checked_on": "2026-12-11",
+  "research_sources": {
+    "S01": {
+      "title": "무신사 상품 판매 안내",
+      "url": "https://image.musinsa.com/document/product_guide_1.pdf#page=6"
+    },
+    "S02": {
+      "title": "컬리 이용안내",
+      "url": "https://www.kurly.com/user-guide"
+    },
+    "S03": {
+      "title": "무신사 가상계좌 주문 취소 안내",
+      "url": "https://www.musinsa.com/cs/faq?ids=90"
+    },
+    "S04": {
+      "title": "네이버 배송 혜택 안내",
+      "url": "https://help.naver.com/service/23168/contents/23201?lang=ko"
+    },
+    "S05": {
+      "title": "무신사 쿠폰 사용 안내",
+      "url": "https://www.musinsa.com/coupon-service/contents/coupon_offline"
+    },
+    "S06": {
+      "title": "네이버 멤버십 쿠폰 안내",
+      "url": "https://help.naver.com/service/23168/contents/25112?lang=ko"
+    },
+    "S07": {
+      "title": "네이버 쇼핑 구매확정 시 적립 안내",
+      "url": "https://help.naver.com/service/23168/contents/11797?lang=ko"
+    },
+    "S08": {
+      "title": "무신사 회원 혜택 안내",
+      "url": "https://www.musinsa.com/cs/faq?ids=15"
+    },
+    "S09": {
+      "title": "무신사 반품 안내",
+      "url": "https://www.musinsa.com/cs/faq?ids=91"
+    },
+    "S10": {
+      "title": "네이버 쇼핑&페이 상품 반품 안내",
+      "url": "https://help.pay.naver.com/faq/content.help?faqId=11721"
+    },
+    "S11": {
+      "title": "국가법령정보센터 전자상거래법 제15조·제17조·제18조",
+      "url": "https://www.law.go.kr/법령/전자상거래법"
+    },
+    "S12": {
+      "title": "무신사 교환·반품 제한 안내",
+      "url": "https://www.musinsa.com/cs/faq?ids=42"
+    }
+  },
+  "documents": [
+    {
+      "document_id": "CP-PRODUCT",
+      "source": "product_policy_v1_0.pdf",
+      "title": "상품·재고 정책",
+      "policy_type": "상품",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S01",
+        "S11"
+      ],
+      "policies": [
+        {
+          "policy_id": "PROD-001",
+          "policy_title": "상품 정보와 구매 옵션",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PROD-002",
+          "policy_title": "재고 확정과 품절",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PROD-003",
+          "policy_title": "구매 수량 제한",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-ORDER",
+      "source": "order_policy_v1_0.pdf",
+      "title": "주문·취소 정책",
+      "policy_type": "주문",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S02",
+        "S03",
+        "S10",
+        "S11"
+      ],
+      "policies": [
+        {
+          "policy_id": "ORD-001",
+          "policy_title": "주문 상태와 출고 전 취소",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "ORD-002",
+          "policy_title": "고객 요청 부분 취소",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "ORD-003",
+          "policy_title": "판매자 사유 취소",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-PAYMENT",
+      "source": "payment_policy_v1_0.pdf",
+      "title": "결제·환불 정책",
+      "policy_type": "결제",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S03",
+        "S09",
+        "S10",
+        "S11"
+      ],
+      "policies": [
+        {
+          "policy_id": "PAY-001",
+          "policy_title": "결제 승인과 가상계좌",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PAY-002",
+          "policy_title": "환불 수단과 환불 기한",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PAY-003",
+          "policy_title": "부분 환불 금액 산정",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-SHIPPING",
+      "source": "shipping_policy_v1_1.pdf",
+      "title": "배송·배송비 정책",
+      "policy_type": "배송",
+      "version": "1.1",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S02",
+        "S04",
+        "S10"
+      ],
+      "policies": [
+        {
+          "policy_id": "SHIP-001",
+          "policy_title": "기본 배송비와 무료배송",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "SHIP-002",
+          "policy_title": "제주·도서산간 추가 요금",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "SHIP-003",
+          "policy_title": "배송지 변경과 분할 출고",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-COUPON",
+      "source": "coupon_policy_v1_0.pdf",
+      "title": "할인·쿠폰 정책",
+      "policy_type": "쿠폰",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S05",
+        "S06"
+      ],
+      "policies": [
+        {
+          "policy_id": "PROM-001",
+          "policy_title": "쿠폰 적용과 할인 기준",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PROM-002",
+          "policy_title": "부분 취소·반품 후 쿠폰 재계산",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "PROM-003",
+          "policy_title": "쿠폰 복원과 만료",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-MEMBERSHIP",
+      "source": "membership_policy_v1_0.pdf",
+      "title": "회원·적립금 정책",
+      "policy_type": "회원 혜택",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S07",
+        "S08"
+      ],
+      "policies": [
+        {
+          "policy_id": "MEM-001",
+          "policy_title": "구매 적립과 구매확정",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "MEM-002",
+          "policy_title": "적립금 사용과 유효기간",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "MEM-003",
+          "policy_title": "취소·반품 시 적립금 처리",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-RETURNS",
+      "source": "returns_policy_v1_0.pdf",
+      "title": "교환·반품 정책",
+      "policy_type": "취소·환불",
+      "version": "1.0",
+      "effective_date": "2026-12-11",
+      "end_date_inclusive": null,
+      "status": "published",
+      "research_source_ids": [
+        "S09",
+        "S10",
+        "S11",
+        "S12"
+      ],
+      "policies": [
+        {
+          "policy_id": "RET-001",
+          "policy_title": "반품·교환 신청과 제한",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "RET-002",
+          "policy_title": "반품 배송비와 무료배송 재산정",
+          "page": 1,
+          "page_end": 1
+        },
+        {
+          "policy_id": "RET-003",
+          "policy_title": "교환 절차와 교환 상품 품절",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    },
+    {
+      "document_id": "CP-SHIPPING",
+      "source": "shipping_policy_v1_0.pdf",
+      "title": "배송 정책 개정 이력",
+      "policy_type": "배송",
+      "version": "1.0",
+      "effective_date": "2026-11-01",
+      "end_date_inclusive": "2026-12-10",
+      "status": "superseded",
+      "research_source_ids": [
+        "S02",
+        "S04"
+      ],
+      "policies": [
+        {
+          "policy_id": "SHIP-001",
+          "policy_title": "기본 배송비와 무료배송",
+          "page": 1,
+          "page_end": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[theme]
+base = "light"
+primaryColor = "#184DB4"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F6FA"
+textColor = "#172840"
+font = "sans-serif"
+showWidgetBorder = true
+
+blueTextColor = "#153E87"
+blueBackgroundColor = "#E8F0FF"
+greenTextColor = "#145438"
+greenBackgroundColor = "#E5F4EB"
+grayTextColor = "#334155"
+grayBackgroundColor = "#EDF1F5"
+orangeTextColor = "#803900"
+orangeBackgroundColor = "#FFF1DA"
+showSidebarBorder = true
+
+[theme.sidebar]
+backgroundColor = "#F4F7FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#172840"
+
+[client]
+toolbarMode = "minimal"
