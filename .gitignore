@@ -1,4 +1,6 @@
-.chroma/
 .env
-.streamlit/secrets.toml
+.venv/
+.cache/
 __pycache__/
+.DS_Store
+data/processed/

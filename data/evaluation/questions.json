@@ -1,0 +1,12 @@
+[
+  {"category":"단일 정책","question":"무료배송은 얼마부터인가요?","evidence":[{"policy_id":"SHIP-001","contains":"50,000원 이상"}]},
+  {"category":"단일 정책","question":"장바구니에 담으면 재고를 확보하나요?","evidence":[{"policy_id":"PROD-002","contains":"재고를 확보하지 않는다"}]},
+  {"category":"유사 표현","question":"포인트로 택배값도 낼 수 있나요?","evidence":[{"policy_id":"MEM-002","contains":"배송비에는 사용할 수 없고"}]},
+  {"category":"예외사항","question":"무료배송 금액을 넘겼는데 제주 배송비도 무료인가요?","evidence":[{"policy_id":"SHIP-001","contains":"기본 배송비를 면제"},{"policy_id":"SHIP-002","contains":"지역 추가 요금은 남는다"}]},
+  {"category":"예외사항","question":"판매자가 주문 전부를 취소했는데 이미 만료된 쿠폰은요?","evidence":[{"policy_id":"PROM-003","contains":"7일간 사용할 수 있게 재발급"}]},
+  {"category":"복합 정책","question":"쿠폰을 쓴 주문을 일부 취소하면 쿠폰과 무료배송은 어떻게 되나요?","evidence":[{"policy_id":"ORD-002","contains":"쿠폰 할인은"},{"policy_id":"PROM-002","contains":"조건 미달이면"},{"policy_id":"SHIP-001","contains":"50,000원 이상"}]},
+  {"category":"복합 정책","question":"품절로 일부 취소되면 남은 상품의 할인이 사라지고 배송비가 붙나요?","evidence":[{"policy_id":"PROD-002","contains":"결제 후 품절"},{"policy_id":"ORD-003","contains":"기존 배송비 조건"},{"policy_id":"PROM-002","contains":"배분된 할인액을 유지"}]},
+  {"category":"복합 정책","question":"변심으로 일부를 반품해 무료배송 기준 아래로 내려가면 환불액에서 뭐가 빠지나요?","evidence":[{"policy_id":"SHIP-001","contains":"50,000원 이상"},{"policy_id":"RET-002","contains":"면제했던 기본 배송비"},{"policy_id":"PAY-003","contains":"고객 부담 회수비"}]},
+  {"category":"복합 정책","question":"출고 전 주문 전체를 취소하면 결제금과 사용 적립금은 어떻게 되나요?","evidence":[{"policy_id":"ORD-002","contains":"전량 취소 시"},{"policy_id":"PAY-002","contains":"원결제 수단으로"},{"policy_id":"MEM-003","contains":"사용한 적립금 전체"}]},
+  {"category":"복합 정책","question":"오배송으로 전량 반품하면 배송비도 돌려받고 카드 환불은 언제 처리되나요?","evidence":[{"policy_id":"RET-002","contains":"최초 결제 배송비를 포함해 환불"},{"policy_id":"PAY-002","contains":"반환받은 날부터 3영업일"}]}
+]
