@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.venv
+.cache
+**/__pycache__
+**/.DS_Store
+data/processed
+presentation
+*.docx
+*.png
