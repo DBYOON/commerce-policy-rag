@@ -59,7 +59,7 @@ def show_chat() -> None:
         if answer and answer.citations:
             st.subheader("답변에 인용한 조항")
             for chunk in answer.citations:
-                show_source(chunk, download=True)
+                show_source(chunk, section="cited", download=True)
         with st.expander(f"검색 근거 {len(result.hits)}개"):
             for rank, hit in enumerate(result.hits, 1):
-                show_source(hit.chunk, rank=rank)
+                show_source(hit.chunk, section="retrieved", rank=rank)

@@ -19,11 +19,11 @@ def clause_label(chunk: PolicyChunk) -> str:
     return f"{chunk.policy_title} · 조항 번호 {chunk.policy_id}"
 
 
-def show_source(chunk: PolicyChunk, *, rank: int | None = None, required=False, download=False) -> None:
+def show_source(chunk: PolicyChunk, *, section: str, rank: int | None = None, required=False, download=False) -> None:
     documents = documents_for_revision(catalog_token(POLICY_DIR))
     doc = next((doc for doc in documents if doc.source == chunk.source), None)
     page = str(chunk.page) if chunk.page == chunk.page_end else f"{chunk.page}–{chunk.page_end}"
-    with st.container(border=True):
+    with st.container(border=True, key=f"section_{section}_{chunk.chunk_id}"):
         with st.container(horizontal=True):
             if rank is not None:
                 st.badge(f"검색 순위 {rank}위", color="blue")
