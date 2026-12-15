@@ -1,9 +1,9 @@
 [theme]
 base = "light"
-primaryColor = "#184DB4"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F3F6FA"
-textColor = "#172840"
+primaryColor = "#303030"
+backgroundColor = "#FFFCF8"
+secondaryBackgroundColor = "#F8F5F1"
+textColor = "#303030"
 font = "sans-serif"
 showWidgetBorder = true
 
@@ -15,12 +15,13 @@ grayTextColor = "#334155"
 grayBackgroundColor = "#EDF1F5"
 orangeTextColor = "#803900"
 orangeBackgroundColor = "#FFF1DA"
-showSidebarBorder = true
+showSidebarBorder = false
 
 [theme.sidebar]
-backgroundColor = "#F4F7FB"
+primaryColor = "#303030"
+backgroundColor = "#FFFFFF"
 secondaryBackgroundColor = "#FFFFFF"
-textColor = "#172840"
+textColor = "#303030"
 
 [client]
 toolbarMode = "minimal"

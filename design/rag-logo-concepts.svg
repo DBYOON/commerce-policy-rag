@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="660" height="240" viewBox="0 0 660 240">
+<title>RAG 로고 시안 A와 B</title>
+<rect width="660" height="240" fill="white"/>
+<g fill="#303030" font-family="Arial,sans-serif" font-size="14" font-weight="bold"><text x="28" y="33">A</text><text x="355" y="33">B</text></g>
+<path d="M330 22v196" stroke="#ddd"/>
+<defs>
+<g id="wide" fill="#303030">
+<path d="M0 0h43l-5 6H5z M0 12h8v7h24v-7h8v12l-5 3h-9l16 13H30L14 27H8v13H0z"/>
+<path transform="translate(55)" d="M0 0h42l-5 6H5z M2 13h38v27h-8V21H10v19H2z"/>
+<path transform="translate(110)" d="M0 0h43l-5 6H5z M1 12h8v20h24v-9H20v-7h21v24H1z"/>
+</g>
+<g id="angular" fill="#303030">
+<path d="M0 0h34l8 8v10l-8 7h-7l16 15H31L14 24H8v16H0V17h30l4-4V9l-3-2H6z"/>
+<path transform="translate(48)" d="M16 0h10l19 40h-9l-4-9H14l4-7h11L21 8 6 40h-9z"/>
+<path transform="translate(98)" d="M9 0h34l-6 7H12l-4 5v17l4 4h23v-9H23v-7h20v23H9l-9-9V10z"/>
+</g>
+</defs>
+<use href="#wide" transform="translate(43 78) scale(1.56)"/>
+<use href="#angular" transform="translate(383 78) scale(1.56)"/>
+<use href="#wide" transform="translate(134 177) scale(.373)"/>
+<use href="#angular" transform="translate(465 177) scale(.404)"/>
+</svg>

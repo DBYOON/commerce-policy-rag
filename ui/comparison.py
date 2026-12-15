@@ -97,7 +97,7 @@ def _show_results(index: IndexState) -> None:
             if not result.hits:
                 st.info("현재 유효한 검색 근거가 없어요.")
             for rank, hit in enumerate(result.hits, start=1):
-                show_source(hit.chunk, rank=rank, required=hit.chunk.chunk_id in required)
+                show_source(hit.chunk, section=name, rank=rank, required=hit.chunk.chunk_id in required)
             if missing:
                 names = [literal(clause_label(c)) for c in chunks if c.chunk_id in missing]
                 st.warning("놓친 필수 근거　" + ", ".join(names))
@@ -156,7 +156,7 @@ def _show_evaluation(index: IndexState) -> None:
                 continue
             visible += 1
             category, required = cases[question]
-            with st.container(border=True):
+            with st.container(border=True, key=f"section_eval_{visible}"):
                 st.markdown(f"**{question}**")
                 st.markdown(f"**필요한 조항**　" + ", ".join(sorted(literal(labels[i]) for i in required)))
                 for model in models:
